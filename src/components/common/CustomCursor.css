@@ -1,0 +1,251 @@
+/* ===================================================================
+   CUSTOM CURSOR — Editorial 4-Point Star Cursor
+   Only active on fine-pointer desktop devices.
+   pointer-events: none ensures zero interference with clicks/selection.
+   =================================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor [contenteditable],
+  body.has-custom-cursor select {
+    cursor: text !important;
+  }
+}
+
+/* ── Main Star Cursor Core Container ────────────────────────────── */
+.custom-star-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none !important;
+  user-select: none !important;
+  z-index: 100005;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  will-change: transform;
+}
+
+.custom-star-cursor.is-visible {
+  opacity: 1;
+}
+
+.cursor-star-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  transform: translate(0, 0) scale(1);
+  transform-origin: center center;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+
+.cursor-star-svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  color: #3E5636;
+  overflow: visible;
+  filter: drop-shadow(0 0 2.5px rgba(246, 244, 239, 0.92));
+  transform-origin: center center;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.24s ease;
+}
+
+/* ── Horizontal Extension Line (for Text Links) ─────────────────── */
+.cursor-star-line {
+  position: absolute;
+  left: calc(50% + 8px);
+  top: 50%;
+  height: 1.5px;
+  width: 0;
+  background-color: #899582;
+  border-radius: 1px;
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none !important;
+  transition:
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+/* ── Project Card Pill Label ("VIEW PROJECT") ───────────────────── */
+.cursor-pill-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+  pointer-events: none !important;
+  background-color: #3E5636;
+  color: #FFFFE3;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 18px rgba(62, 86, 54, 0.28);
+  border: 1px solid rgba(255, 255, 227, 0.2);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+
+.cursor-pill-text {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FFFFE3;
+  line-height: 1;
+}
+
+/* ── Core Star Hover States ─────────────────────────────────────── */
+.custom-star-cursor.is-button .cursor-star-svg {
+  transform: scale(1.28) rotate(45deg);
+  color: #3B4A35;
+}
+
+.custom-star-cursor.is-link .cursor-star-svg {
+  transform: scale(1.18);
+  color: #768F68;
+}
+
+.custom-star-cursor.is-link .cursor-star-line {
+  width: 22px;
+  transform: translateY(-50%) scaleX(1);
+  opacity: 0.85;
+}
+
+.custom-star-cursor.is-card .cursor-star-svg {
+  transform: scale(1.08);
+  color: #899582;
+}
+
+.custom-star-cursor.is-project .cursor-star-wrap {
+  opacity: 0;
+  transform: scale(0.25) rotate(45deg);
+}
+
+.custom-star-cursor.is-project .cursor-pill-wrap {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.custom-star-cursor.is-text {
+  opacity: 0.2;
+}
+
+.custom-star-cursor.is-text .cursor-star-svg {
+  transform: scale(0.6);
+}
+
+/* ── Click Ripple Effect ────────────────────────────────────────── */
+.cursor-ripple-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  pointer-events: none !important;
+}
+
+.cursor-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0.75;
+  pointer-events: none !important;
+  animation: starRippleAnim 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cursor-ripple svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes starRippleAnim {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* ── Sage Sparkle Cursor Trail (Desktop Only) ──────────────────── */
+.cursor-sparkle-trail-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none !important;
+  user-select: none !important;
+  overflow: hidden;
+  z-index: 100004;
+}
+
+.cursor-trail-sparkle {
+  position: fixed;
+  pointer-events: none !important;
+  display: block;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: sageSparkleTrailAnim 0.64s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cursor-trail-sparkle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes sageSparkleTrailAnim {
+  0% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) rotate(var(--sparkle-rot, 0deg)) scale(0.95);
+  }
+  35% {
+    opacity: 0.56;
+    transform: translate(
+        calc(-50% + var(--sparkle-dx, 0px) * 0.45),
+        calc(-50% + var(--sparkle-dy, -6px) * 0.45)
+      )
+      rotate(calc(var(--sparkle-rot, 0deg) + 22deg)) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+        calc(-50% + var(--sparkle-dx, 0px)),
+        calc(-50% + var(--sparkle-dy, -8px))
+      )
+      rotate(calc(var(--sparkle-rot, 0deg) + 48deg)) scale(0.2);
+  }
+}
+
+/* ── Accessibility: Prefers-Reduced-Motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .custom-star-cursor,
+  .cursor-sparkle-trail-layer {
+    display: none !important;
+  }
+}

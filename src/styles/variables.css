@@ -1,0 +1,90 @@
+:root {
+  /* ===================================================================
+     ORGANIC SAGE & OFF-WHITE EDITORIAL DESIGN SYSTEM
+     Aligned seamlessly across Home, About, Skills, Projects, Experience & Contact:
+     - Page Background:      #F6F4EF (Warm Off-White)
+     - Primary Ink:          #222321 (Deep Charcoal)
+     - Secondary Muted Ink:  #4A4D46 (Editorial Body Ink)
+     - Primary Sage Accent:  #899582 (Sage Green)
+     - Secondary Sage Hover: #768F68 (Moss Sage)
+     - Deep Olive Contrast:  #3E5636 / #374431
+     - Elevated Cream Card:  #ECEAE2
+     =================================================================== */
+
+  /* 1. Core Background & Surfaces */
+  --color-background: #F6F4EF;          /* Warm Off-White Canvas (#F6F4EF) */
+  --color-background-elevated: #ECEAE2; /* Subtle sage-cream surface */
+  --color-surface-stone: #ECEAE2;       /* Warm cream/stone surface */
+  --color-surface-soft: #E9ECE2;
+  --color-secondary: #ECEAE2;
+  --color-secondary-hover: #E2E5DA;
+  --color-card: #ECEAE2;
+  --color-card-border: rgba(55, 68, 49, 0.14);
+  --color-grid-line: rgba(62, 86, 54, 0.05);
+
+  /* 2. Typography */
+  --color-text: #222321;                /* Deep Charcoal Ink */
+  --color-text-muted: #4A4D46;          /* Secondary Muted Ink */
+  --color-text-subtle: #565A51;         /* Soft Charcoal */
+  --color-text-on-accent: #F6F4EF;      /* Warm Off-White Text on Sage/Forest */
+
+  /* 3. Accents: Forest Olive (#3E5636) & Organic Sage (#899582 / #768F68) */
+  --color-accent: #3E5636;              /* Deep Forest Moss */
+  --color-accent-hover: #2F4229;        /* Darker Moss Hover */
+  --color-accent-deep: #2F4229;
+  --color-accent-forest: #3E5636;
+  --color-sage-soft: #899582;           /* Signature Sage Accent */
+  --color-sage-pill: #E2E5DA;           /* Soft Sage Active Nav Pill */
+  --color-accent-light: #768F68;        /* Secondary Sage Green */
+  --color-accent-pale: #E2E5DA;
+  --color-accent-subtle: rgba(137, 149, 130, 0.16);
+  --color-accent-border: rgba(55, 68, 49, 0.24);
+  --color-accent-glow: rgba(118, 143, 104, 0.22);
+
+  /* 4. Secondary Botanical Tones */
+  --color-moss: #3E5636;
+  --color-moss-hover: #2F4229;
+  --color-moss-light: #899582;
+  --color-moss-subtle: rgba(137, 149, 130, 0.18);
+  --color-moss-border: rgba(55, 68, 49, 0.2);
+
+  /* 5. Navigation: Warm Cream/Stone Pill & Soft Sage Active State */
+  --color-nav-bg: #F6F4EF;
+  --color-nav-border: rgba(34, 35, 33, 0.09);
+  --color-nav-text: #222321;
+  --color-nav-active-bg: #E2E5DA;       /* Soft Sage pill */
+  --color-nav-active-text: #222321;
+  --color-nav-cta-bg: #3E5636;          /* Deep Forest Moss CTA */
+  --color-nav-cta-text: #F6F4EF;
+
+  /* 6. Editorial Glassmorphism Surfaces & Shadows */
+  --glass-nav-bg: rgba(246, 244, 239, 0.94);
+  --glass-nav-border: rgba(137, 149, 130, 0.25);
+  --glass-nav-shadow: 0 8px 30px rgba(34, 35, 33, 0.04);
+  --glass-card-bg: rgba(250, 249, 245, 0.8);
+  --glass-card-bg-hover: rgba(250, 249, 245, 0.9);
+  --glass-card-border: rgba(137, 149, 130, 0.2);
+  --glass-card-border-hover: rgba(118, 143, 104, 0.4);
+  --glass-card-shadow: 0 4px 24px rgba(34, 35, 33, 0.03);
+  --glass-sub-bg: rgba(234, 236, 229, 0.65);
+  --glass-sub-border: rgba(137, 149, 130, 0.2);
+  --shadow-nav-pill: 0 8px 30px rgba(34, 35, 33, 0.04);
+  --shadow-organic-shape: 0 24px 60px rgba(62, 86, 54, 0.18);
+  --shadow-card-hover: 0 18px 42px rgba(34, 35, 33, 0.06);
+
+  /* 7. Typography & Timings */
+  --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  --transition-fast: 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.64s cubic-bezier(0.16, 1, 0.3, 1);
+
+  --max-width-content: 1260px;
+}

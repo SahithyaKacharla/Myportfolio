@@ -1,0 +1,158 @@
+@import './variables.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-primary);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Typography Base */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-primary);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--color-text);
+}
+
+p {
+  font-family: var(--font-body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--color-accent-subtle);
+  color: var(--color-text);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: #C4C2BC;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Utility Container */
+.container {
+  width: 100%;
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Visible Focus State for Accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Inline wrapper for magnetic CTA buttons & social icons */
+.magnetic-inline-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Editorial 4-Point Accent Stars: gentle pulse & rotate on direct or card hover */
+@keyframes starAccentPulse {
+  0%,
+  100% {
+    scale: 1.08;
+  }
+  50% {
+    scale: 1.28;
+  }
+}
+
+.star-accent-svg {
+  transform-origin: center center;
+  rotate: 0deg;
+  scale: 1;
+  transition:
+    rotate 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s ease;
+}
+
+.star-accent-svg:hover,
+.tilt-spotlight-card:hover .star-accent-svg,
+.bento-card:hover .star-accent-svg,
+.skills-habit-card:hover .star-accent-svg,
+.milestone-card:hover .star-accent-svg,
+.pillar-card:hover .star-accent-svg,
+.exp-growth-card:hover .star-accent-svg,
+.exp-timeline-row:hover .star-accent-svg,
+.timeline-row:hover .star-accent-svg,
+.contact-detail-card:hover .star-accent-svg,
+.contact-opportunity-card:hover .star-accent-svg {
+  rotate: 90deg;
+  animation: starAccentPulse 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-accent-svg,
+  .star-accent-svg:hover {
+    rotate: 0deg;
+    scale: 1;
+    animation: none !important;
+  }
+}

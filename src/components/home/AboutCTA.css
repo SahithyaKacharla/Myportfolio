@@ -1,0 +1,206 @@
+/* ===================================================================
+   HOMEPAGE ENDING — ABOUT CALL-TO-ACTION (AboutCTA.css)
+   Subtle sage-cream container on top of #F6F4EF off-white canvas,
+   large editorial typography, generous whitespace, and sage button.
+   =================================================================== */
+
+.about-cta-section {
+  position: relative;
+  width: 100%;
+  margin-top: 40px;
+  margin-bottom: 0;
+  padding: 56px clamp(24px, 5vw, 64px) 56px;
+  background: #ECEAE2;
+  border: 1px solid rgba(55, 68, 49, 0.15);
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgba(20, 21, 19, 0.03);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.about-cta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 1. Small Label / Eyebrow */
+.about-cta-label-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.about-cta-dash {
+  width: 18px;
+  height: 1.5px;
+  background: #768F68;
+  display: inline-block;
+}
+
+.about-cta-label {
+  font-family: var(--font-mono, 'JetBrains Mono', 'Fira Code', monospace);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #768F68; /* Moss green detail */
+  text-transform: uppercase;
+}
+
+/* 2. Main Heading — Large Editorial Typography */
+.about-cta-heading {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', -apple-system, sans-serif);
+  font-size: clamp(32px, 4.4vw, 52px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.028em;
+  color: #222321; /* Charcoal typography */
+  margin: 0;
+  max-width: 680px;
+}
+
+.about-cta-line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.about-cta-line {
+  display: block;
+}
+
+/* 3. Description */
+.about-cta-description {
+  font-family: var(--font-primary, 'Inter', -apple-system, sans-serif);
+  font-size: clamp(15.5px, 1.25vw, 18px);
+  line-height: 1.65;
+  color: #4A4F48; /* Muted olive-charcoal body */
+  max-width: 540px;
+  margin: 22px 0 38px;
+  font-weight: 400;
+}
+
+/* 4. Button — Sage-Green (#899582) with Moss-Green (#768F68) Hover */
+.about-cta-button-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.about-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 32px;
+  background-color: #899582; /* Primary sage green */
+  color: #F6F4EF; /* Warm off-white text */
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(62, 86, 54, 0.16);
+  transition:
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, background-color;
+}
+
+.about-cta-btn-text {
+  position: relative;
+  top: 0.5px;
+}
+
+.about-cta-arrow-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-cta-arrow-icon {
+  stroke-width: 2.2px;
+}
+
+/* Hover state:
+   - arrow moves right & up
+   - button slightly expands
+   - subtle moss-green detail
+*/
+.about-cta-btn:hover {
+  background-color: #768F68; /* Moss green hover detail */
+  border-color: rgba(255, 255, 255, 0.45);
+  transform: scale(1.025) translateY(-2px);
+  box-shadow: 0 14px 34px rgba(118, 143, 104, 0.32);
+}
+
+.about-cta-btn:hover .about-cta-arrow-box {
+  transform: translate(4px, -2px);
+}
+
+.about-cta-btn:active {
+  transform: scale(0.99) translateY(0);
+}
+
+/* ===================================================================
+   RESPONSIVE DESIGN
+   =================================================================== */
+
+@media (max-width: 768px) {
+  .about-cta-section {
+    padding: 44px 20px 44px;
+    border-radius: 24px;
+    margin-top: 32px;
+    margin-bottom: 0;
+  }
+
+  .about-cta-heading {
+    font-size: 29px;
+    line-height: 1.18;
+  }
+
+  .about-cta-description {
+    font-size: 15px;
+    margin: 18px 0 30px;
+  }
+
+  .about-cta-btn {
+    height: 46px;
+    padding: 0 28px;
+    font-size: 12px;
+  }
+}
+
+/* ===================================================================
+   ACCESSIBILITY: PREFERS-REDUCED-MOTION
+   =================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-cta-section,
+  .about-cta-section * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .about-cta-btn:hover {
+    transform: none !important;
+  }
+
+  .about-cta-btn:hover .about-cta-arrow-box {
+    transform: none !important;
+  }
+}

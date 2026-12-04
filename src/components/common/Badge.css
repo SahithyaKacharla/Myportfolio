@@ -1,0 +1,122 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  width: fit-content;
+  user-select: none;
+}
+
+/* Warm Alabaster Cream & Moss Badge (Editorial Primary) */
+.badge-sage,
+.badge-cream {
+  background: var(--color-surface-cream);
+  color: var(--color-text);
+  border: 1px solid rgba(20, 21, 19, 0.15);
+  box-shadow: 0 2px 10px rgba(20, 21, 19, 0.05);
+}
+
+.badge-sage .badge-dot,
+.badge-cream .badge-dot {
+  background: var(--color-accent);
+}
+
+.badge-sage .badge-ping,
+.badge-cream .badge-ping {
+  background: var(--color-accent);
+}
+
+/* Moss Green Variant (Secondary Accent) */
+.badge-moss {
+  background: var(--color-moss-subtle);
+  color: var(--color-moss);
+  border: 1px solid var(--color-moss-border);
+}
+
+.badge-moss .badge-dot {
+  background: var(--color-moss);
+}
+
+.badge-moss .badge-ping {
+  background: var(--color-moss);
+}
+
+/* Charcoal Variant */
+.badge-charcoal {
+  background: var(--color-secondary);
+  color: var(--color-text);
+  border: 1px solid var(--color-card-border);
+}
+
+.badge-charcoal .badge-dot {
+  background: var(--color-accent);
+}
+
+.badge-charcoal .badge-ping {
+  background: var(--color-accent);
+}
+
+/* Dark Variant */
+.badge-dark {
+  background: #1C1D1B;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.badge-dark .badge-dot {
+  background: var(--color-accent);
+}
+
+.badge-dark .badge-ping {
+  background: var(--color-accent);
+}
+
+/* Outline Variant */
+.badge-outline {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-secondary);
+}
+
+.badge-outline .badge-dot {
+  background: var(--color-text-subtle);
+}
+
+/* Dot & Ping */
+.badge-dot-wrapper {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+}
+
+.badge-ping {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  opacity: 0.75;
+  animation: badgePing 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes badgePing {
+  75%, 100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}

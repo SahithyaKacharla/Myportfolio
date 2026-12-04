@@ -1,0 +1,62 @@
+/* ===================================================================
+   TILT SPOTLIGHT CARD — 3D Perspective Tilt + Sage Glass Spotlight
+   =================================================================== */
+.tilt-spotlight-card {
+  position: relative;
+}
+
+.tilt-spotlight-card.has-3d-tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+  /* Prevent CSS transform transitions from fighting 60fps Framer Motion springs */
+  transition-property: background-color, border-color, box-shadow, opacity !important;
+}
+
+.tilt-spotlight-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tilt-spotlight-surface {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-blend-mode: normal;
+}
+
+.tilt-spotlight-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* Keep card content crisp above the frosted radial spotlight surface */
+.tilt-spotlight-card > :not(.tilt-spotlight-clip) {
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-spotlight-card.has-3d-tilt {
+    transform-style: flat;
+    will-change: auto;
+  }
+
+  .tilt-spotlight-clip {
+    display: none;
+  }
+}

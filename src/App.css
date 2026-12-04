@@ -1,0 +1,10 @@
+.portfolio-app-root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: #F6F4EF;
+  color: #222321;
+  overflow-x: hidden;
+}

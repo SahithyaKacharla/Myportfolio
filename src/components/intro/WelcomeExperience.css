@@ -1,0 +1,126 @@
+.welcome-experience-root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--color-background);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-grid-line) 0px,
+    var(--color-grid-line) 1px,
+    transparent 1px,
+    transparent 68px
+  );
+  background-position: center top;
+  color: var(--color-text);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+  cursor: auto;
+}
+
+/* Top Header Bar */
+.welcome-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  z-index: 20;
+}
+
+.welcome-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+}
+
+.brand-text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--color-text);
+}
+
+/* Skip Intro Button */
+.skip-intro-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  background: var(--color-card);
+  border: 1px solid var(--color-secondary);
+  color: var(--color-text-muted);
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 10px rgba(34, 35, 33, 0.04);
+  cursor: pointer;
+}
+
+.skip-intro-btn:hover {
+  background: var(--color-secondary);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.skip-icon {
+  color: var(--color-accent);
+  transition: transform var(--transition-fast);
+}
+
+.skip-intro-btn:hover .skip-icon {
+  transform: translateX(2px);
+}
+
+.key-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--color-secondary);
+  color: var(--color-text-muted);
+  margin-left: 2px;
+}
+
+/* Main Stage */
+.welcome-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 640px) {
+  .welcome-header {
+    padding: 0 16px;
+    height: 60px;
+  }
+
+  .key-badge {
+    display: none;
+  }
+}

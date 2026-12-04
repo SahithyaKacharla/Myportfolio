@@ -1,0 +1,306 @@
+/* ===================================================================
+   HOMEPAGE FOOTER (Footer.css)
+   Clean three-column responsive footer:
+   - Charcoal typography (#222321)
+   - Animated underline navigation effects
+   - Social link hover movement
+   - Back to Top smooth scroll with upward moving arrow
+   - Fully responsive for mobile
+   =================================================================== */
+
+.sage-footer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  margin-top: 48px;
+  padding: 56px 0;
+  border-top: 1px solid #D5DBD0;
+  background: #EAECE5;
+  color: #222321;
+}
+
+.footer-container {
+  max-width: var(--max-width-content, 1260px);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Three-Column Responsive Grid */
+.footer-columns-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+/* ===================================================================
+   COLUMN 1: IDENTITY
+   =================================================================== */
+
+.footer-col-identity {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-brand-title {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #222321;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.footer-brand-role {
+  font-family: var(--font-primary, 'Inter', sans-serif);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #768F68; /* Moss green detail */
+  margin: 0 0 6px;
+}
+
+.footer-brand-tagline {
+  font-family: var(--font-primary, 'Inter', sans-serif);
+  font-size: 13.5px;
+  color: #5C6358; /* Secondary sage-charcoal text */
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ===================================================================
+   COLUMNS 2 & 3: HEADINGS & LISTS
+   =================================================================== */
+
+.footer-col-heading {
+  font-family: var(--font-mono, 'JetBrains Mono', 'Fira Code', monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #768F68; /* Moss green */
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+
+.footer-nav-list,
+.footer-social-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-nav-item {
+  margin: 0;
+}
+
+/* Animated Underline Effect on Nav Links */
+.footer-nav-link {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-primary, 'Inter', sans-serif);
+  font-size: 14px;
+  font-weight: 500;
+  color: #222321;
+  text-decoration: none;
+  padding-bottom: 2px;
+  transition: color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 1.5px;
+  background-color: #768F68; /* Moss green underline */
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-nav-link:hover {
+  color: #768F68;
+}
+
+.footer-nav-link:hover::after {
+  width: 100%;
+}
+
+/* Social Links: Subtle Hover Movement */
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-primary, 'Inter', sans-serif);
+  font-size: 14px;
+  font-weight: 500;
+  color: #222321;
+  text-decoration: none;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.footer-social-arrow {
+  color: #5C6358;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-social-link:hover {
+  color: #768F68;
+  transform: translateX(4px);
+}
+
+.footer-social-link:hover .footer-social-arrow {
+  color: #768F68;
+  transform: translate(2px, -2px);
+}
+
+/* ===================================================================
+   BOTTOM BAR: COPYRIGHT & BACK TO TOP
+   =================================================================== */
+
+.footer-bottom-bar {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #D5DBD0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-copyright-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-copyright-name {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #5C6358;
+}
+
+.footer-copyright-divider {
+  color: #5C6358;
+  font-size: 13px;
+}
+
+.footer-copyright-motto {
+  font-family: var(--font-mono, 'JetBrains Mono', 'Fira Code', monospace);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #5C6358;
+}
+
+/* Back To Top Button */
+.footer-back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid #D5DBD0;
+  border-radius: 9999px;
+  padding: 8px 18px;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #222321;
+  cursor: pointer;
+  transition:
+    background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.back-to-top-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-to-top-arrow {
+  color: #768F68;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Back to Top Hover: arrow moves upward */
+.footer-back-to-top:hover {
+  background-color: rgba(118, 143, 104, 0.1);
+  border-color: #768F68;
+  color: #768F68;
+}
+
+.footer-back-to-top:hover .back-to-top-arrow {
+  transform: translateY(-4px);
+  color: #768F68;
+}
+
+/* ===================================================================
+   RESPONSIVE DESIGN
+   =================================================================== */
+
+@media (max-width: 768px) {
+  .footer-columns-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-col-identity {
+    max-width: 380px;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 20px;
+    margin-top: 28px;
+  }
+
+  .footer-copyright-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .footer-copyright-divider {
+    display: none;
+  }
+}
+
+/* ===================================================================
+   ACCESSIBILITY: PREFERS-REDUCED-MOTION
+   =================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sage-footer,
+  .sage-footer * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .footer-social-link:hover,
+  .footer-social-link:hover .footer-social-arrow,
+  .footer-back-to-top:hover .back-to-top-arrow {
+    transform: none !important;
+  }
+
+  .footer-nav-link::after {
+    transition: none !important;
+  }
+}
